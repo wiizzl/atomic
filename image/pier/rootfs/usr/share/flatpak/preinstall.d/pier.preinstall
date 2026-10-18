@@ -23,3 +23,6 @@ Branch=stable
 
 [Flatpak Preinstall org.onlyoffice.desktopeditors]
 Branch=stable
+
+[Flatpak Preinstall net.imput.helium]
+Branch=stable
