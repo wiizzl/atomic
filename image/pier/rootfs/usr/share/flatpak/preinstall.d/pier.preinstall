@@ -21,7 +21,7 @@ Branch=stable
 [Flatpak Preinstall org.gnome.baobab]
 Branch=stable
 
-[Flatpak Preinstall org.onlyoffice.desktopeditors]
+[Flatpak Preinstall org.libreoffice.LibreOffice]
 Branch=stable
 
 [Flatpak Preinstall net.imput.helium]
