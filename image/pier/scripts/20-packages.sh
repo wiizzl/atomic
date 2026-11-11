@@ -19,10 +19,6 @@ dnf install -y \
   \
   adw-gtk3-theme \
   qt6ct \
-  papirus-icon-theme \
-  papirus-icon-theme-dark \
-  papirus-icon-theme-light \
-  bibata-cursor-theme \
   jetbrainsmono-nerd-fonts \
   \
   fish \
