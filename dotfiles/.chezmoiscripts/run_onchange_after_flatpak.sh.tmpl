@@ -12,13 +12,12 @@ flatpak install --user --noninteractive --or-update flathub \
   com.bitwarden.desktop \
 {{- end }}
   com.usebruno.Bruno \
-  com.collaboraoffice.Office \
+  org.onlyoffice.desktopeditors \
   org.localsend.localsend_app \
   dev.vencord.Vesktop
 
 flatpak install --user --noninteractive --or-update flatpark \
-  dev.dbflux.DBFlux \
-  com.anthropic.ClaudeDesktop
+  dev.dbflux.DBFlux
 
 flatpak override --user --talk-name=org.kde.StatusNotifierWatcher
 flatpak override --user --filesystem=home dev.vencord.Vesktop
