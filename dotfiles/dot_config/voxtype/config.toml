@@ -29,7 +29,6 @@ on_no_speech = false
 
 [text]
 language = "fr"
-spoken_punctuation = true
 filter_filler_words = true
 filler_words = ["euh", "heu", "hum", "hmm", "mmh"]
 collapse_restarts = false
