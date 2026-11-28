@@ -29,6 +29,7 @@ type = "dark_mode"
 
 [osd.kinds]
 media = false
+privacy = false
 
 [notification]
 colorize_icons = true
