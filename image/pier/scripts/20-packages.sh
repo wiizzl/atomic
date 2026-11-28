@@ -1,14 +1,14 @@
 #!/bin/bash
 
 fedora="$(rpm -E %fedora)"
-
-voxtype_release="$(curl -fsSL https://api.github.com/repos/peteonrails/voxtype/releases/latest)"
-voxtype_rpm="$(grep -m1 -oE 'https://[^"]+/voxtype-[^"/]+\.x86_64\.rpm' <<<"$voxtype_release")"
+copr="https://download.copr.fedorainfracloud.org/results"
 
 dnf install -y --refresh \
   --repofrompath="terra,https://repos.fyralabs.com/terra${fedora}" \
   --setopt=terra.gpgkey="https://repos.fyralabs.com/terra${fedora}/key.asc" \
   --setopt=terra.priority=100 \
+  --repofrompath="voxtype,${copr}/scottames/voxtype/fedora-${fedora}-x86_64" \
+  --setopt=voxtype.gpgkey="${copr}/scottames/voxtype/pubkey.gpg" \
   \
   greetd \
   umbriel-nightly \
@@ -53,4 +53,4 @@ dnf install -y --refresh \
   mpv \
   \
   wtype \
-  "$voxtype_rpm"
+  voxtype
