@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+# hash: {{ include "dot_config/voxtype/config.toml" | sha256sum }}
+
+command -v voxtype >/dev/null || exit 0
+
+voxtype setup --download
+systemctl --user try-restart voxtype.service

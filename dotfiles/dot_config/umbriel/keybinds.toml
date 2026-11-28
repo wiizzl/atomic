@@ -6,6 +6,7 @@
 
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+Space" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Ctrl+Space" = { action = "spawn voxtype record toggle", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Ctrl+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Ctrl+E" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }

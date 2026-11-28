@@ -2,6 +2,9 @@
 
 fedora="$(rpm -E %fedora)"
 
+voxtype_release="$(curl -fsSL https://api.github.com/repos/peteonrails/voxtype/releases/latest)"
+voxtype_rpm="$(grep -m1 -oE 'https://[^"]+/voxtype-[^"/]+\.x86_64\.rpm' <<<"$voxtype_release")"
+
 dnf install -y --refresh \
   --repofrompath="terra,https://repos.fyralabs.com/terra${fedora}" \
   --setopt=terra.gpgkey="https://repos.fyralabs.com/terra${fedora}/key.asc" \
@@ -47,4 +50,7 @@ dnf install -y --refresh \
   luciole-nightly \
   helium-browser-bin \
   zed \
-  mpv
+  mpv \
+  \
+  wtype \
+  "$voxtype_rpm"

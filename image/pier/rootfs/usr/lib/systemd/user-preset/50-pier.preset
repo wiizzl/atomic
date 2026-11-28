@@ -1,3 +1,4 @@
 enable podman.socket
 enable gnome-keyring-daemon.socket
 enable chezmoi-update.timer
+enable voxtype.service

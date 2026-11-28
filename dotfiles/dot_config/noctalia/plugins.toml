@@ -5,6 +5,7 @@ enabled = [
   "noctalia/wallhaven",
   "noctalia/notes",
   "noctalia/timer",
+  "gabedunn/voxtype",
 ]
 
 [plugin_settings."thaer99ob/default-apps"]
@@ -28,3 +29,6 @@ alarm_duration = 5
 config_path = "~/.config/umbriel/outputs.toml"
 panel_open_near_click = true
 panel_placement = "attached"
+
+[plugin_settings."gabedunn/voxtype"]
+osd_enabled = true
