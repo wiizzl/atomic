@@ -6,10 +6,10 @@
 
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+Space" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+Ctrl+Space" = { action = "spawn voxtype record toggle", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Ctrl+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Ctrl+E" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
+"Mod+Shift+D" = { action = "spawn voxtype record toggle", repeat = false }
 "Mod+Ctrl+D" = { action = "spawn noctalia msg panel-toggle thaer99ob/default-apps:manager", repeat = false }
 "Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 "Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser", repeat = false }
