@@ -27,4 +27,10 @@ sudo bootc switch ghcr.io/wiizzl/atomic:<tag>
 systemctl reboot
 ```
 
+After the reboot, require signed images, as the ISO does:
+
+```sh
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/wiizzl/atomic:<tag>
+```
+
 Some images need a few extra steps after installation, described in their directory.
