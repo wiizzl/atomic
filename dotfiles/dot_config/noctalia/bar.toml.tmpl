@@ -1,14 +1,15 @@
 [bar.default]
-thickness = 35
-widget_spacing = 10
+capsule_radius = 0
+hover_highlight = false
 margin_ends = 0
-panel_overlap = 2
-position = "bottom"
 radius = 0
+thickness = 30
+widget_spacing = 10
+background_opacity = 0.95
 
-start = ["notifications", "clock", "audio_visualizer", "monitor", "notes", "timer"]
-center = ["workspaces"]
-end = ["tray", "volume", "bluetooth", "network", "battery", "session"]
+start = ["workspaces", "timer"]
+center = ["date", "notes", "clock"]
+end = ["audio_visualizer", "tray", "network", "bluetooth", "volume", "notifications"]
 
 [bar.default.dead_zone.actions]
 right = "none"
@@ -20,11 +21,6 @@ show_idle_on_horizontal = false
 
 [widget.notes]
 type = "noctalia/notes:notes"
-show_tooltip = false
-
-[widget.monitor]
-type = "muhammadessam/umbriel-monitor-control:monitor"
-show_text = false
 show_tooltip = false
 
 [widget.workspaces]
@@ -39,18 +35,21 @@ vpn_status = "both"
 [widget.volume]
 show_label = false
 
-[widget.battery]
-show_label = false
-
-[widget.audio_visualizer]
-interactive = false
-show_when_idle = true
-mirrored = false
-bands = 25
-color_1 = "on_surface"
-color_2 = "on_surface"
-
 [widget.tray]
 colorize_icons = true
 drawer = true
 hide_passive = false
+
+[widget.date]
+format = "{:%d/%m}"
+
+[widget.audio_visualizer]
+reversed = true
+show_when_idle = true
+mirrored = false
+bands = 35
+width = 60
+color_1 = "on_secondary"
+
+[widget.audio_visualizer.actions]
+left = "panel-toggle control-center media"
