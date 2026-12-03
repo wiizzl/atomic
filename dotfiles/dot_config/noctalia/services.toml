@@ -3,6 +3,9 @@ colorize_icons = true
 enable_overdrive = true
 enable_sounds = false
 
+[bluetooth]
+connection_notifications = true
+
 [location]
 auto_locate = true
 
@@ -30,7 +33,10 @@ type = "dark_mode"
 [osd.kinds]
 media = false
 privacy = false
+wifi = false
+bluetooth = false
+keyboard_layout = false
 
 [notification]
 colorize_icons = true
-position = "top_left"
+position = "top_right"
