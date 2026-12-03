@@ -1,3 +1,6 @@
+[input]
+middle_click_paste = false
+
 [input.keyboard]
 layout = "fr"
 repeat_delay = 300
