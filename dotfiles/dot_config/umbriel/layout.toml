@@ -14,6 +14,7 @@ preserve_split = true
 
 [layout.scrolling]
 default_extent_fraction = 0.55
+center_underfull_strip = false
 
 [[workspace]]
 name = "1"
