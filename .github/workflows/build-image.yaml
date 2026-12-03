@@ -67,7 +67,8 @@ jobs:
             --label "org.opencontainers.image.version=${{ matrix.tag }}-$date" \
             -t localhost/atomic-build:${{ matrix.tag }} .
 
-          if skopeo inspect --raw "docker://$IMAGE:${{ matrix.tag }}" >/dev/null 2>&1; then
+          if digest=$(skopeo inspect --no-tags --format '{{.Digest}}' "docker://$IMAGE:${{ matrix.tag }}" 2>/dev/null) &&
+            skopeo inspect --raw "docker://$IMAGE:${digest/:/-}.sig" >/dev/null 2>&1; then
             echo "previous=docker://$IMAGE:${{ matrix.tag }}" >> "$GITHUB_OUTPUT"
           fi
 
