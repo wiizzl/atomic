@@ -11,6 +11,7 @@ The images are rebuilt weekly and published to `ghcr.io/wiizzl/atomic`.
 | [`pier`](image/pier)               | [Universal Blue](https://universal-blue.org) `base-main`   | My workstation, paired with the [dotfiles](https://github.com/wiizzl/dotfiles) |
 | [`pier-nvidia`](image/pier#nvidia) | [Universal Blue](https://universal-blue.org) `base-nvidia` | The same workstation with the NVIDIA drivers         |
 | [`family`](image/family)           | [Aurora](https://getaurora.dev)                            | A ready-to-use KDE desktop for my family             |
+| [`server`](image/server)           | [uCore](https://projectucore.org) `ucore-minimal`          | My servers                                           |
 
 ## Installation
 
