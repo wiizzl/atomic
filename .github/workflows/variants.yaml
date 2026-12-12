@@ -50,7 +50,7 @@ jobs:
           esac
 
           if [[ "$CHANGED_ONLY" == true && -n "$since" ]] && git cat-file -e "$since^{commit}" 2>/dev/null; then
-            changed=$(git diff --name-only "$since" HEAD | grep -v '/README\.md$' || true)
+            changed=$(git diff --name-only "$since" HEAD | grep -vE '/README\.md$|\.bu$' || true)
             if ! grep -qE "$shared" <<<"$changed"; then
               variants=$(sed -nE 's|^image/([^/]+)/.*|\1|p' <<<"$changed" | sort -u | jq -Rnc '[inputs]')
               images=$(jq -c --argjson variants "$variants" '[.[] | select(.variant | IN($variants[]))]' <<<"$images")
