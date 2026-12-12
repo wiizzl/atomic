@@ -13,6 +13,9 @@ auto_locate = true
 show_events_card = false
 show_week_numbers = true
 
+[control_center.media]
+show_visualizer = false
+
 [control_center]
 sidebar_section = "none"
 

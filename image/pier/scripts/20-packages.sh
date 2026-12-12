@@ -11,7 +11,7 @@ dnf install -y --refresh \
   --setopt=voxtype.gpgkey="${copr}/scottames/voxtype/pubkey.gpg" \
   \
   greetd \
-  umbriel-nightly \
+  umbriel \
   \
   noctalia \
   xdg-user-dirs \
