@@ -41,7 +41,6 @@ dnf install -y --refresh \
   podman-docker \
   docker-compose \
   @virtualization \
-  bcvk \
   ramalama \
   \
   tailscale \
