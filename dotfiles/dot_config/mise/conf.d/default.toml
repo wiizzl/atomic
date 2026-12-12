@@ -9,6 +9,9 @@ bun = "latest"
 go = "latest"
 uv = "latest"
 
+sofka = "latest"
+kubectl = "latest"
+
 gh = "latest"
 glab = "latest"
 
@@ -18,7 +21,6 @@ lazydocker = "latest"
 lazyssh = "latest"
 herdr = "latest"
 fastfetch = "latest"
-cliamp = "latest"
 
 claude = "latest"
 opencode = "latest"

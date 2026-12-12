@@ -1,5 +1,7 @@
 {
   "projectSettingsFolded": true,
+  "providerDisplayNamesMigrated": true,
+  "githubStarPromptDismissed": true,
   "idleCompaction": "onReturn",
   "providerInstances": {
     "codex": {
