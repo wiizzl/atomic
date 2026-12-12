@@ -7,6 +7,7 @@ on:
       - Containerfile
       - image/**
       - "!image/**/README.md"
+      - "!image/**/*.bu"
       - "!image/install.ks"
       - .github/workflows/build-image.yaml
       - .github/workflows/variants.yaml
@@ -15,6 +16,7 @@ on:
       - Containerfile
       - image/**
       - "!image/**/README.md"
+      - "!image/**/*.bu"
       - "!image/install.ks"
       - .github/workflows/build-image.yaml
       - .github/workflows/variants.yaml
