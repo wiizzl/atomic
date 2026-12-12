@@ -12,18 +12,22 @@
   "icon_theme": "Warm Charmed Icons",
 
   "title_bar": {
-    "show_onboarding_banner": false,
-    "show_project_items": false,
-    "show_branch_name": false,
-    "show_user_menu": false,
+    "show": "never",
   },
   "tab_bar": {
     "show_nav_history_buttons": false,
-    "show_tab_bar_buttons": false,
   },
-  "toolbar": { "quick_actions": false },
-  "status_bar": { "experimental.show": false },
-  "scrollbar": { "show": "never" },
+  "toolbar": {
+    "quick_actions": false,
+    "breadcrumbs": false,
+  },
+  "status_bar": {
+    "active_language_button": false,
+    "cursor_position_button": false,
+  },
+  "scrollbar": {
+    "show": "never",
+  },
   "gutter": {
     "min_line_number_digits": 0,
     "folds": false,
@@ -33,6 +37,7 @@
   "git_panel": {
     "dock": "right",
     "file_icons": true,
+    "button": false,
   },
   "project_panel": {
     "dock": "right",
@@ -40,38 +45,57 @@
     "hide_root": true,
     "indent_size": 12,
     "sticky_scroll": false,
+    "button": false,
   },
   "collaboration_panel": {
     "dock": "left",
+    "button": false,
   },
   "agent": {
-    "play_sound_when_agent_done": "always",
     "dock": "left",
+    "enable_feedback": false,
   },
   "outline_panel": {
     "dock": "left",
+    "button": false,
+  },
+  "terminal": {
+    "button": false,
+  },
+  "search": {
+    "button": false,
   },
 
   "base_keymap": "VSCode",
 
-  "drag_and_drop_selection": { "enabled": false },
+  "drag_and_drop_selection": {
+    "enabled": false,
+  },
   "show_whitespaces": "none",
   "extend_comment_on_newline": false,
 
   "cli_default_open_behavior": "new_window",
   "close_on_file_delete": true,
-  "session": { "restore_unsaved_buffers": false },
+  "session": {
+    "restore_unsaved_buffers": false,
+  },
   "middle_click_paste": false,
 
   "buffer_font_family": {{ .mono_font | quote }},
   "buffer_font_size": 15,
   "ui_font_size": 16,
 
-  "image_viewer": { "unit": "decimal" },
-  "cursor_animation": { "enabled": true },
+  "image_viewer": {
+    "unit": "decimal",
+  },
+  "cursor_animation": {
+    "enabled": true,
+  },
 
   "colorize_brackets": true,
-  "indent_guides": { "coloring": "indent_aware" },
+  "indent_guides": {
+    "coloring": "indent_aware",
+  },
 
   "format_on_save": "on",
   "autosave": "on_focus_change",
@@ -139,6 +163,7 @@
     "astro": true,
     "vue": true,
     "svelte": true,
+    "opentofu": true,
     "terraform": true,
     "prisma": true,
     "git-firefly": true,

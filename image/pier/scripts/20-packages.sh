@@ -37,11 +37,11 @@ dnf install -y --refresh \
   gcc \
   gcc-c++ \
   make \
+  openssl-libs \
   \
   podman-docker \
   docker-compose \
   @virtualization \
-  bcvk \
   ramalama \
   \
   tailscale \
