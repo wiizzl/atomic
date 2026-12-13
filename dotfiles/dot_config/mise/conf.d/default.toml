@@ -9,9 +9,6 @@ bun = "latest"
 go = "latest"
 uv = "latest"
 
-sofka = "latest"
-kubectl = "latest"
-
 gh = "latest"
 glab = "latest"
 

@@ -8,9 +8,15 @@
       "driver": "codex",
       "enabled": false
     },
+    "claudeAgent": {
+      "driver": "claudeAgent",
+      "enabled": true,
+      "usageAccess": "allowed"
+    },
     "opencode": {
       "driver": "opencode",
       "displayName": "OpenCode",
+      "usageAccess": "allowed",
       "enabled": true
     }
   }
