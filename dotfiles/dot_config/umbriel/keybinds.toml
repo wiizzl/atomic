@@ -15,6 +15,7 @@
 "Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+"Mod+Shift+P" = { action = "spawn noctalia msg color-pick", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 
 "Mod+Q" = { action = "window-close", repeat = false }

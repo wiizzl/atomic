@@ -6,6 +6,7 @@ enabled = [
   "noctalia/notes",
   "noctalia/timer",
   "gabedunn/voxtype",
+  "barrulus/umbriel-shaders",
 ]
 
 [plugin_settings."thaer99ob/default-apps"]
@@ -32,3 +33,6 @@ panel_placement = "attached"
 
 [plugin_settings."gabedunn/voxtype"]
 osd_enabled = true
+
+[plugin_settings."barrulus/umbriel-shaders"]
+shaders_placement = "attached"

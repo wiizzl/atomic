@@ -1,5 +1,6 @@
 [general]
 autostart = [
+  "umbriel msg workspace-switch 1",
 {{- if get . "bitwarden_ssh" }}
   "flatpak run com.bitwarden.desktop",
 {{- end }}

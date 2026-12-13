@@ -10,7 +10,7 @@ files = [
 ]
 
 [include.optional]
-files = ["outputs.toml", "noctalia.toml"]
+files = ["outputs.toml", "noctalia-shaders.toml", "noctalia.toml"]
 
 [general]
 show_cheatsheet = false
