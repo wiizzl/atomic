@@ -1,0 +1,2 @@
+disable firewalld.service
+enable tailscaled.service

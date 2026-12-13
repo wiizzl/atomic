@@ -1,4 +1,9 @@
-{{- $bitwarden_ssh := promptBoolOnce . "bitwarden_ssh" "Use the Bitwarden SSH agent" -}}
+{{- $profile_default := "desktop" -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile" (list "desktop" "dev") $profile_default -}}
+{{- $bitwarden_ssh := false -}}
+{{- if eq $profile "desktop" -}}
+{{-   $bitwarden_ssh = promptBoolOnce . "bitwarden_ssh" "Use the Bitwarden SSH agent" -}}
+{{- end -}}
 {{- $git_signing_key := "" -}}
 {{- if $bitwarden_ssh -}}
 {{-   $git_signing_key = promptStringOnce . "git_signing_key" "SSH public key for commit signing (leave blank to skip)" -}}
@@ -7,6 +12,7 @@
 {{- $git_email := promptStringOnce . "git_email" "Git email (leave blank to skip)" -}}
 
 [data]
+  profile = {{ $profile | quote }}
   bitwarden_ssh = {{ $bitwarden_ssh }}
   mono_font = "JetBrainsMono Nerd Font Mono"
   git_name = {{ $git_name | quote }}

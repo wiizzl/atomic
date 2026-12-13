@@ -1,0 +1,16 @@
+README.md
+
+{{- if eq (get . "profile") "dev" }}
+.config/kitty
+.config/luciole
+.config/net.imput.helium
+.config/noctalia
+.config/systemd/user/gcr-ssh-agent.service
+.config/systemd/user/gcr-ssh-agent.socket
+.config/umbriel
+.config/voxtype
+.config/zed
+.var
+.chezmoiscripts/flatpak.sh
+.chezmoiscripts/voxtype.sh
+{{- end }}
