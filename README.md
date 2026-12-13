@@ -6,11 +6,12 @@ The images are rebuilt weekly and published to `ghcr.io/wiizzl/atomic`.
 
 ## Images
 
-| Tag                                | Base                                                       | For                                                  |
-| ---------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------- |
-| [`pier`](image/pier)               | [Universal Blue](https://universal-blue.org) `base-main`   | My workstation, paired with the [dotfiles](https://github.com/wiizzl/dotfiles) |
-| [`family`](image/family)           | [Aurora](https://getaurora.dev)                            | A ready-to-use KDE desktop for my family             |
-| [`server`](image/server)           | [uCore](https://projectucore.org) `ucore-minimal`          | My servers                                           |
+| Tag                      | Base                                                     | For                                                          |
+| ------------------------ | -------------------------------------------------------- | ------------------------------------------------------------ |
+| [`pier`](image/pier)     | [Universal Blue](https://universal-blue.org) `base-main` | My workstation, paired with the [dotfiles](https://github.com/wiizzl/dotfiles)         |
+| [`family`](image/family) | [Aurora](https://getaurora.dev)                          | A ready-to-use KDE desktop for my family                     |
+| [`dev`](image/dev)       | [uCore](https://projectucore.org) `ucore-minimal`        | A headless dev machine, paired with the [dotfiles](https://github.com/wiizzl/dotfiles) |
+| [`server`](image/server) | [uCore](https://projectucore.org) `ucore-minimal`        | My servers                                                   |
 
 ## Installation
 
@@ -26,7 +27,7 @@ sudo bootc switch ghcr.io/wiizzl/atomic:<tag>
 systemctl reboot
 ```
 
-After the reboot, require signed images, as the ISO does:
+After the reboot, require signed images:
 
 ```sh
 sudo bootc switch --enforce-container-sigpolicy ghcr.io/wiizzl/atomic:<tag>

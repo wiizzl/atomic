@@ -1,0 +1,60 @@
+variant: fcos
+version: 1.6.0
+
+passwd:
+  users:
+    - name: core
+      ssh_authorized_keys:
+        - ssh-ed25519 AAAA... # replace with your public key
+
+storage:
+  directories:
+    - path: /etc/atomic-autorebase
+      mode: 0755
+  files:
+    - path: /var/lib/systemd/linger/core
+      mode: 0644
+
+systemd:
+  units:
+    - name: atomic-unsigned-autorebase.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=Rebase to the unverified atomic dev image and reboot
+        ConditionPathExists=!/etc/atomic-autorebase/unverified
+        ConditionPathExists=!/etc/atomic-autorebase/signed
+        After=network-online.target
+        Wants=network-online.target
+
+        [Service]
+        Type=oneshot
+        StandardOutput=journal+console
+        ExecStart=/usr/bin/rpm-ostree rebase --bypass-driver ostree-unverified-registry:ghcr.io/wiizzl/atomic:dev
+        ExecStart=/usr/bin/touch /etc/atomic-autorebase/unverified
+        ExecStart=/usr/bin/systemctl disable atomic-unsigned-autorebase.service
+        ExecStart=/usr/bin/systemctl reboot
+
+        [Install]
+        WantedBy=multi-user.target
+
+    - name: atomic-signed-autorebase.service
+      enabled: true
+      contents: |
+        [Unit]
+        Description=Rebase to the signed atomic dev image and reboot
+        ConditionPathExists=/etc/atomic-autorebase/unverified
+        ConditionPathExists=!/etc/atomic-autorebase/signed
+        After=network-online.target
+        Wants=network-online.target
+
+        [Service]
+        Type=oneshot
+        StandardOutput=journal+console
+        ExecStart=/usr/bin/rpm-ostree rebase --bypass-driver ostree-image-signed:docker://ghcr.io/wiizzl/atomic:dev
+        ExecStart=/usr/bin/touch /etc/atomic-autorebase/signed
+        ExecStart=/usr/bin/systemctl disable atomic-signed-autorebase.service
+        ExecStart=/usr/bin/systemctl reboot
+
+        [Install]
+        WantedBy=multi-user.target
