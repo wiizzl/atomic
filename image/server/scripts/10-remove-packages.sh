@@ -1,9 +1,11 @@
 #!/bin/bash
 
-dnf -y remove \
-  moby-engine \
-  docker-cli \
-  docker-buildx \
-  containerd
+for pkg in moby-engine docker-cli docker-buildx containerd; do
+  if rpm -q "$pkg" >/dev/null; then
+    dnf -y remove "$pkg"
+  fi
+done
 
-groupdel docker
+if grep -q '^docker:' /etc/group; then
+  groupdel docker
+fi
