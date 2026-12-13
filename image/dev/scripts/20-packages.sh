@@ -13,6 +13,8 @@ dnf install -y --refresh \
   fzf \
   bat \
   eza \
+  ripgrep \
+  fd-find \
   chezmoi \
   mise \
   git \
