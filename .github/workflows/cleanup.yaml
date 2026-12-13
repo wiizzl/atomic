@@ -1,17 +1,51 @@
-name: Cleanup old images
+name: Cleanup
 
 on:
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
 
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/atomic
+
 jobs:
-  cleanup:
+  variants:
+    uses: ./.github/workflows/variants.yaml
+
+  images:
+    needs: variants
     runs-on: ubuntu-latest
     permissions:
       packages: write
     steps:
-      - uses: dataaxiom/ghcr-cleanup-action@v1
+      - name: List the tags of removed images
+        id: removed
+        env:
+          IMAGES: ${{ needs.variants.outputs.images }}
+        run: |
+          if [[ "$(jq length <<<"$IMAGES")" -eq 0 ]]; then
+            echo "::error::No image found in the repository, refusing to delete every tag"
+            exit 1
+          fi
+
+          tags=$(skopeo list-tags "docker://$IMAGE" | jq -r --argjson images "$IMAGES" '
+            [$images[].tag] as $kept
+            | [.Tags[] | select(startswith("sha256-") | not)
+              | select(sub("-[0-9]{8}$"; "") | IN($kept[]) | not)]
+            | join(",")')
+          echo "Removed: ${tags:-none}"
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+
+      - name: Delete the removed images
+        if: steps.removed.outputs.tags != ''
+        uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          packages: atomic
+          delete-tags: ${{ steps.removed.outputs.tags }}
+
+      - name: Delete old dated tags and orphans
+        uses: dataaxiom/ghcr-cleanup-action@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           packages: atomic
