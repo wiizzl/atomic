@@ -9,7 +9,6 @@ The images are rebuilt weekly and published to `ghcr.io/wiizzl/atomic`.
 | Tag                                | Base                                                       | For                                                  |
 | ---------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------- |
 | [`pier`](image/pier)               | [Universal Blue](https://universal-blue.org) `base-main`   | My workstation, paired with the [dotfiles](https://github.com/wiizzl/dotfiles) |
-| [`pier-nvidia`](image/pier#nvidia) | [Universal Blue](https://universal-blue.org) `base-nvidia` | The same workstation with the NVIDIA drivers         |
 | [`family`](image/family)           | [Aurora](https://getaurora.dev)                            | A ready-to-use KDE desktop for my family             |
 | [`server`](image/server)           | [uCore](https://projectucore.org) `ucore-minimal`          | My servers                                           |
 
@@ -18,7 +17,6 @@ The images are rebuilt weekly and published to `ghcr.io/wiizzl/atomic`.
 Download the ISO of the image, write it to a USB drive and boot from it while connected to the internet: the installer pulls the image from the registry. The installer asks for the language, keyboard, disk and user.
 
 - [`atomic-pier.iso`](https://atomic.houlliere.com/atomic-pier.iso) ([sha256](https://atomic.houlliere.com/atomic-pier.iso.sha256))
-- [`atomic-pier-nvidia.iso`](https://atomic.houlliere.com/atomic-pier-nvidia.iso) ([sha256](https://atomic.houlliere.com/atomic-pier-nvidia.iso.sha256))
 - [`atomic-family.iso`](https://atomic.houlliere.com/atomic-family.iso) ([sha256](https://atomic.houlliere.com/atomic-family.iso.sha256))
 
 Already on Fedora Atomic? Switch instead and reboot:

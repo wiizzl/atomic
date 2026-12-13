@@ -9,11 +9,3 @@ My workstation, built on [Universal Blue](https://universal-blue.org) `base-main
    ```
 
 2. Reboot, then log in from the login screen.
-
-## NVIDIA
-
-With Secure Boot enabled, enroll the driver signing key once, then reboot and confirm the enrollment with the password `universalblue`:
-
-```sh
-ujust enroll-secure-boot-key
-```
