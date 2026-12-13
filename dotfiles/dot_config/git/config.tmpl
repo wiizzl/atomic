@@ -5,8 +5,10 @@
 {{- with get . "git_email" }}
 	email = {{ . | quote }}
 {{- end }}
-{{- with get . "git_signing_key" }}
-	signingkey = {{ if hasPrefix "key::" . }}{{ . | quote }}{{ else }}{{ printf "key::%s" . | quote }}{{ end }}
+{{- $signing_key := get . "git_signing_key" }}
+{{- if eq .profile "dev" }}{{ $signing_key = "~/.ssh/id_ed25519_signing" }}{{ end }}
+{{- with $signing_key }}
+	signingkey = {{ if hasPrefix "ssh-" . }}{{ printf "key::%s" . | quote }}{{ else }}{{ . | quote }}{{ end }}
 
 [gpg]
 	format = "ssh"

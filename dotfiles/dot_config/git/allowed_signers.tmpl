@@ -1,3 +1,6 @@
-{{- with get . "git_signing_key" -}}
-{{ with get $ "git_email" }}{{ . }}{{ else }}*{{ end }} namespaces="git" {{ . }}
+{{- $signing_key := get . "git_signing_key" }}
+{{- $dev_key := joinPath .chezmoi.homeDir ".ssh/id_ed25519_signing.pub" }}
+{{- if and (eq .profile "dev") (stat $dev_key) }}{{ $signing_key = include $dev_key | trim }}{{ end }}
+{{- with $signing_key -}}
+{{ with get $ "git_email" }}{{ . }}{{ else }}*{{ end }} namespaces="git" {{ trimPrefix "key::" . }}
 {{ end -}}

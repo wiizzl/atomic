@@ -1,0 +1,15 @@
+{{- if eq .profile "dev" -}}
+#!/bin/bash
+set -euo pipefail
+
+mkdir -p -m 700 "$HOME/.ssh"
+
+for type in authentication signing; do
+  key="$HOME/.ssh/id_ed25519"
+  [[ "$type" == signing ]] && key+="_signing"
+  [[ -f "$key" ]] && continue
+
+  ssh-keygen -q -t ed25519 -N "" -C "$type@$(hostname)" -f "$key"
+  echo "Here your $type key: $(cat "$key.pub")"
+done
+{{- end }}
