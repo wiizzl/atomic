@@ -5,9 +5,6 @@ on:
     - cron: "0 5 * * 1"
   workflow_dispatch:
 
-env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/atomic
-
 jobs:
   variants:
     uses: ./.github/workflows/variants.yaml
@@ -18,9 +15,10 @@ jobs:
     permissions:
       packages: write
     steps:
-      - name: List the tags of removed images
-        id: removed
+      - name: Delete the removed images
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
           IMAGES: ${{ needs.variants.outputs.images }}
         run: |
           if [[ "$(jq length <<<"$IMAGES")" -eq 0 ]]; then
@@ -28,21 +26,23 @@ jobs:
             exit 1
           fi
 
-          tags=$(skopeo list-tags "docker://$IMAGE" | jq -r --argjson images "$IMAGES" '
-            [$images[].tag] as $kept
-            | [.Tags[] | select(startswith("sha256-") | not)
-              | select(sub("-[0-9]{8}$"; "") | IN($kept[]) | not)]
-            | join(",")')
-          echo "Removed: ${tags:-none}"
-          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+          if [[ "$(gh api "/users/$OWNER" --jq .type)" == Organization ]]; then
+            versions="/orgs/$OWNER/packages/container/atomic/versions"
+          else
+            versions="/users/$OWNER/packages/container/atomic/versions"
+          fi
 
-      - name: Delete the removed images
-        if: steps.removed.outputs.tags != ''
-        uses: dataaxiom/ghcr-cleanup-action@v1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          packages: atomic
-          delete-tags: ${{ steps.removed.outputs.tags }}
+          gh api --paginate "$versions" | jq -sr --argjson images "$IMAGES" '
+            [$images[].tag] as $kept
+            | add[]
+            | select(.metadata.container.tags as $tags
+                | ($tags | length > 0)
+                  and all($tags[]; (startswith("sha256-") | not) and (sub("-[0-9]{8}$"; "") | IN($kept[]) | not)))
+            | "\(.id)\t\(.metadata.container.tags | join(","))"' |
+            while IFS=$'\t' read -r id tags; do
+              echo "Deleting $tags"
+              gh api -X DELETE "$versions/$id"
+            done
 
       - name: Delete old dated tags and orphans
         uses: dataaxiom/ghcr-cleanup-action@v1
