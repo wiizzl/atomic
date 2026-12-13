@@ -37,7 +37,7 @@ dnf install -y --refresh \
   gcc \
   gcc-c++ \
   make \
-  openssl-libs \
+  openssl3-libs \
   \
   podman-docker \
   docker-compose \
