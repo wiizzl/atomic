@@ -17,6 +17,3 @@ Branch=stable
 
 [Flatpak Preinstall org.gnome.Loupe]
 Branch=stable
-
-[Flatpak Preinstall org.gnome.baobab]
-Branch=stable
