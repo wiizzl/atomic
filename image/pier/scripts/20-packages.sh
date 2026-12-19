@@ -9,6 +9,9 @@ dnf install -y --refresh \
   --setopt=terra.priority=100 \
   --repofrompath="voxtype,${copr}/scottames/voxtype/fedora-${fedora}-x86_64" \
   --setopt=voxtype.gpgkey="${copr}/scottames/voxtype/pubkey.gpg" \
+  --repofrompath="tailscale,https://pkgs.tailscale.com/stable/fedora/x86_64" \
+  --setopt=tailscale.gpgkey="https://pkgs.tailscale.com/stable/fedora/repo.gpg" \
+  --setopt=tailscale.priority=50 \
   \
   greetd \
   umbriel \
