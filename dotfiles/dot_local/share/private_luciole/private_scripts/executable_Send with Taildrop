@@ -1,0 +1,25 @@
+#!/bin/sh
+[ "$#" -gt 0 ] || exit 0
+
+if [ ! -t 0 ]; then
+  exec kitty --title Taildrop -- "$0" "$@"
+fi
+
+fail() {
+  printf '\n%s\nPress Enter to close.' "$1"
+  read -r _
+  exit 1
+}
+
+peers=$(tailscale status --json |
+  jq -r '.Peer[] | select(.Online) | "\(.DNSName | split(".")[0])\t\(.OS)\t\(.TailscaleIPs[0])"') ||
+  fail "Could not read the Tailscale status."
+[ -n "$peers" ] || fail "No online device."
+
+target=$(printf '%s\n' "$peers" |
+  fzf --prompt 'Send to > ' --delimiter '\t' --with-nth 1,2 --header "$# item(s)") || exit 0
+name=$(printf '%s' "$target" | cut -f1)
+ip=$(printf '%s' "$target" | cut -f3)
+
+tailscale file cp "$@" "$ip:" || fail "Sending to $name failed."
+notify-send -a Taildrop "Taildrop" "Sent $# item(s) to $name"
