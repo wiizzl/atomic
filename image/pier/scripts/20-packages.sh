@@ -12,6 +12,7 @@ dnf install -y --refresh \
   \
   greetd \
   umbriel \
+  wl-mirror \
   \
   noctalia \
   xdg-user-dirs \
