@@ -1,8 +1,9 @@
 function sysup
   sudo bootc upgrade
-
+{{ if ne .profile "dev" }}
   flatpak update -y
   flatpak uninstall --unused -y
+{{- end }}
 
   mise upgrade -y
   mise prune -y
