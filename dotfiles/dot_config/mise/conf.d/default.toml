@@ -12,6 +12,9 @@ uv = "latest"
 gh = "latest"
 glab = "latest"
 
+neovim = "latest"
+tree-sitter = "latest"
+
 btop = "latest"
 lazygit = "latest"
 lazydocker = "latest"
