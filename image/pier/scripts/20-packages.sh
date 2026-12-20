@@ -54,7 +54,7 @@ dnf install -y --refresh \
   system-config-printer \
   \
   kitty \
-  luciole-nightly \
+  luciole \
   helium-browser-bin \
   zed \
   mpv \
