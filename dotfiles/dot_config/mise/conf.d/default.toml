@@ -20,6 +20,7 @@ lazydocker = "latest"
 lazyssh = "latest"
 herdr = "latest"
 fastfetch = "latest"
+tealdeer = "latest"
 
 claude = "latest"
 opencode = "latest"
