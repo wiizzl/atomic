@@ -37,6 +37,7 @@ dnf install -y --refresh \
   eza \
   ripgrep \
   fd-find \
+  btop \
   chezmoi \
   mise \
   \
