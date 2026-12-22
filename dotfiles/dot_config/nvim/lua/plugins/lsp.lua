@@ -13,8 +13,7 @@ require('mason-tool-installer').setup {
     'bash-language-server',
     'shellcheck',
     'shfmt',
-    'fish-lsp',
-    'taplo',
+    'tombi',
     'json-lsp',
     'yaml-language-server',
     'marksman',
@@ -39,7 +38,6 @@ vim.lsp.config('lua_ls', {
         checkThirdParty = false,
         library = {
           vim.env.VIMRUNTIME,
-          '${3rd}/luv/library',
           vim.fn.fnamemodify(vim.api.nvim_get_runtime_file('lua/mini', false)[1], ':h:h'),
         },
       },
@@ -50,8 +48,7 @@ vim.lsp.config('lua_ls', {
 vim.lsp.enable {
   'lua_ls',
   'bashls',
-  'fish_lsp',
-  'taplo',
+  'tombi',
   'jsonls',
   'yamlls',
   'marksman',
@@ -67,6 +64,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
     if client.name == 'ruff' then
       client.server_capabilities.hoverProvider = false
+    end
+    if client:supports_method 'textDocument/completion' then
+      vim.lsp.completion.enable(true, client.id, ev.buf)
     end
   end,
 })

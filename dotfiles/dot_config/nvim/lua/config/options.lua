@@ -8,6 +8,7 @@ vim.g.loaded_netrwPlugin = 1
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.mouse = ''
+vim.o.showmode = false
 
 vim.schedule(function()
   vim.o.clipboard = 'unnamedplus'
@@ -30,6 +31,15 @@ vim.o.inccommand = 'split'
 vim.o.expandtab = true
 vim.o.shiftwidth = 2
 vim.o.tabstop = 2
+
+vim.o.foldmethod = 'expr'
+vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.o.foldtext = ''
+vim.o.foldlevel = 99
+
+vim.o.autocomplete = true
+vim.o.complete = 'o,.,w,b'
+vim.o.completeopt = 'menuone,noselect,popup,fuzzy'
 
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
