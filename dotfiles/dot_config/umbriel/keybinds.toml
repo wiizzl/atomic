@@ -6,7 +6,6 @@
 
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+Space" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
-"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Ctrl+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Ctrl+E" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
 "Mod+Shift+D" = { action = "spawn voxtype record toggle", repeat = false }
@@ -28,8 +27,8 @@
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 
-"Mod+Shift+L" = { action = "workspace-set-layout toggle dwindle scrolling", repeat = false }
-"Mod+J" = { action = "layout-toggle-split", repeat = false }
+"Mod+Shift+V" = { action = "workspace-set-layout toggle dwindle scrolling", repeat = false }
+"Mod+S" = { action = "layout-toggle-split", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+comma" = "window-consume-left"
@@ -47,6 +46,19 @@
 "Mod+Ctrl+Right" = "window-modify-primary-extent +0.04"
 "Mod+Ctrl+Up" = "window-modify-secondary-extent -0.04"
 "Mod+Ctrl+Down" = "window-modify-secondary-extent +0.04"
+
+"Mod+H" = "window-focus-left"
+"Mod+L" = "window-focus-right"
+"Mod+K" = "window-focus-up"
+"Mod+J" = "window-focus-down"
+"Mod+Shift+H" = "window-move-left"
+"Mod+Shift+L" = "window-move-right"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Ctrl+H" = "window-modify-primary-extent -0.04"
+"Mod+Ctrl+L" = "window-modify-primary-extent +0.04"
+"Mod+Ctrl+K" = "window-modify-secondary-extent -0.04"
+"Mod+Ctrl+J" = "window-modify-secondary-extent +0.04"
 
 "Mod+X" = "scratchpad-toggle"
 "Mod+Shift+X" = { action = "window-toggle-scratchpad", repeat = false }
