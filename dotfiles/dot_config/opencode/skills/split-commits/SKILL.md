@@ -1,6 +1,6 @@
 ---
 name: split-commits
-description: Split the current working tree changes into several logical commits, then use the commit skill to write each message. Use when the user asks to split, group or organize changes into commits, or has many unrelated changes to commit.
+description: Split the current working tree changes into several logical commits, with messages that follow the commit skill. Use when the user asks to split, group or organize changes into commits, or has many unrelated changes to commit.
 ---
 
 # Split commits
@@ -21,7 +21,7 @@ Group the changes into commits where each one is a single logical change that ma
 - Order the commits so each one leaves the repo working, and so a commit comes after what it depends on.
 - Flag files that should not be committed (secrets, build output, editor files) and leave them out.
 
-Show the plan as a numbered list: for each commit, a one-line summary, the files, and any file that must be split by hunk. **Ask the user to confirm or adjust the plan before touching the index.**
+Load the `commit` skill for the message rules. Show the plan as a numbered list: for each commit, the exact message, the files, and any file that must be split by hunk. **Ask the user to confirm or adjust the plan once, before touching the index.** That approval covers every commit in the plan. If the user already said to commit without asking, show the plan and continue.
 
 ## 3. Execute, one commit at a time
 
@@ -32,10 +32,10 @@ For each commit in the plan:
    - whole files: `git add <paths>`
    - part of a file: save the file's diff, keep only the wanted hunks, and apply it with `git apply --cached`. Interactive `git add -p` does not work here.
 3. Check `git diff --staged` shows only what the plan says.
-4. Call the Skill tool with `commit` to write the message and commit it. The commit skill asks for confirmation; approval covers that single commit.
+4. Run `git commit` with the message from the plan, without asking again.
 5. Move to the next one.
 
-If the user rejects a message, fix it and ask again. If they change the plan mid-way, update it and show the remaining commits.
+If the plan turns out to be wrong mid-way, or the user changes it, show the remaining commits and ask again.
 
 ## 4. Finish
 
@@ -43,7 +43,6 @@ Show `git log --oneline` for the new commits and `git status` to confirm nothing
 
 ## Rules
 
-- Never commit without the user's confirmation, even if the plan was approved.
 - Do not rewrite history (no amend, rebase or reset) unless the user asks.
 - Do not stage everything with `git add -A` or `git add .`.
 - If a split is risky or unclear (heavily entangled hunks), say so and propose a simpler grouping instead of forcing it.

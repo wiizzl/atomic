@@ -1,22 +1,18 @@
 ---
 name: commit
-description: Write a conventional commit message for the current changes and commit them after confirmation. Use when the user asks to commit, or to write or suggest a commit message.
+description: Write a conventional commit message for the current changes and commit them. Use when the user asks to commit, or to write or suggest a commit message.
 ---
 
 # Commit
 
-1. Inspect the changes with `git status` and `git diff` (staged changes first; if nothing is staged, look at the unstaged diff and ask what to stage).
+1. Inspect the changes with `git status` and `git diff` (staged changes first). If nothing is staged, stage the changes that belong to the request; ask only if it is unclear which ones do.
 2. Write the commit message following the rules below.
-3. Show the message and ask for confirmation before running `git commit`. Approval covers that single commit only.
+3. Run `git commit` directly, then show the message. If the user only asked for a message, show it without committing.
 
 ## Format
 
 ```
 <type>(<scope>): <description>
-
-[optional body]
-
-[optional footer(s)]
 ```
 
 ## Types
@@ -39,12 +35,10 @@ description: Write a conventional commit message for the current changes and com
 2. Imperative mood ("add", not "added" or "adds").
 3. Do not capitalize the first letter of the description.
 4. No trailing period on the subject.
-5. The body explains what and why, not how.
-6. Blank line between subject and body; wrap the body at 72 characters.
-7. Scope is lowercase, specific but concise (`auth`, `api`, `ui`, `db`); omit it when changes span multiple areas.
-8. Add `BREAKING CHANGE: <description>` as a footer if applicable.
-9. Focus on intent and impact rather than implementation details.
-10. Never mention AI or code generation tools in the message.
+5. Subject only: no body and no footers (including `BREAKING CHANGE`) unless the user asks for them. A body explains what and why, wrapped at 72 characters.
+6. Scope is lowercase, specific but concise (`auth`, `api`, `ui`, `db`); omit it when changes span multiple areas.
+7. Focus on intent and impact rather than implementation details.
+8. Never mention AI or code generation tools in the message.
 
 ## Examples
 
