@@ -20,8 +20,9 @@ dnf install -y --refresh \
   noctalia \
   xdg-user-dirs \
   \
-  gnome-keyring \
-  gnome-keyring-pam \
+  oo7-daemon \
+  pam_oo7 \
+  gcr3 \
   \
   adw-gtk3-theme \
   papirus-icon-theme-dark \

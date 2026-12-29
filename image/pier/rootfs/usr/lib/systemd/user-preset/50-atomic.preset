@@ -1,5 +1,5 @@
 enable podman.socket
-enable gnome-keyring-daemon.socket
+enable oo7-daemon.service
 enable chezmoi-update.timer
 enable voxtype.service
 enable noctalia.service
