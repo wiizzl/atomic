@@ -6,11 +6,13 @@ There is no ISO: install [Fedora CoreOS](https://fedoraproject.org/coreos/) with
 
 ## After installation
 
-1. Log in as `core` over SSH and join the tailnet, letting `core` configure Tailscale Serve for T3 Code:
+1. Log in as `core` over SSH and join the tailnet, letting `core` configure Tailscale Serve:
 
    ```sh
-   sudo tailscale up --operator=core
+   sudo tailscale up --operator=core --advertise-tags=tag:server
    ```
+
+   The tag must exist in the `tagOwners` of the tailnet policy: only tagged machines can host [Tailscale Services](https://tailscale.com/docs/features/tailscale-services).
 
 2. Apply the dotfiles, choosing the `dev` profile:
 
