@@ -55,7 +55,7 @@ dnf install -y --refresh \
   tailscale \
   system-config-printer \
   \
-  kitty \
+  foot \
   luciole \
   helium-browser-bin \
   zed \

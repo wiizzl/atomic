@@ -3,3 +3,4 @@ enable oo7-daemon.service
 enable chezmoi-update.timer
 enable voxtype.service
 enable noctalia.service
+enable foot-server.socket
