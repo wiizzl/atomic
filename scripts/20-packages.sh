@@ -58,7 +58,7 @@ apt-get install -y \
   \
   flatpak \
   gvfs-backends \
-  kitty \
+  foot \
   luciole \
   helium-bin \
   mpv
