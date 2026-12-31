@@ -9,10 +9,13 @@ install -d -m 755 "$keyrings"
 apt-get update
 apt-get install -y curl gnupg jq
 
-tmp="$(mktemp -d)"
-curl -fsSL -o "$tmp/noctalia-keyring.deb" https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb
-apt-get install -y "$tmp/noctalia-keyring.deb"
-rm -rf "$tmp"
+# Only bootstrap the keyring: once installed, the repository keeps it updated.
+if ! dpkg-query -W -f='${Status}' nickh-archive-keyring 2>/dev/null | grep -q 'install ok installed'; then
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/noctalia-keyring.deb" https://pkg.noctalia.dev/deb/nickh-archive-keyring.deb
+  apt-get install -y "$tmp/noctalia-keyring.deb"
+  rm -rf "$tmp"
+fi
 curl -fsSL -o "$sources/noctalia-$codename.sources" "https://pkg.noctalia.dev/deb/noctalia-$codename.sources"
 
 curl -fsSL https://raw.githubusercontent.com/imputnet/helium-linux/main/pubkey.asc | gpg --dearmor --yes -o "$keyrings/helium.gpg"
