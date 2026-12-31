@@ -14,6 +14,8 @@ systemctl enable \
 systemctl disable systemd-networkd.service systemd-networkd-wait-online.service
 systemctl mask systemd-networkd-wait-online.service
 
+rm -f /etc/systemd/system/dbus-org.bluez.service
+
 ufw default deny incoming
 ufw default allow outgoing
 if dpkg-query -W -f='${Status}' openssh-server 2>/dev/null | grep -q 'install ok installed'; then
