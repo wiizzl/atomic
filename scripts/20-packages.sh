@@ -1,8 +1,5 @@
 #!/bin/bash
 
-# Noctalia's papirus-icons template needs gsettings (libglib2.0-bin) and
-# strtonum(), which gawk has but Ubuntu's default mawk does not.
-# greetd's config is already in place from rootfs: keep it without asking.
 apt-get install -y \
   -o Dpkg::Options::=--force-confdef \
   -o Dpkg::Options::=--force-confold \
@@ -11,6 +8,7 @@ apt-get install -y \
   xdg-desktop-portal-umbriel \
   xdg-desktop-portal-gtk \
   wl-mirror \
+  wl-clipboard \
   \
   noctalia \
   xdg-user-dirs \
@@ -27,6 +25,8 @@ apt-get install -y \
   power-profiles-daemon \
   upower \
   mesa-vulkan-drivers \
+  intel-media-va-driver \
+  fwupd \
   \
   gnome-keyring \
   libpam-gnome-keyring \
@@ -46,6 +46,7 @@ apt-get install -y \
   fd-find \
   btop \
   iputils-ping \
+  unzip \
   mise \
   \
   build-essential \
