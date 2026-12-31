@@ -27,6 +27,7 @@ apt-get install -y \
   mesa-vulkan-drivers \
   intel-media-va-driver \
   fwupd \
+  ufw \
   \
   gnome-keyring \
   libpam-gnome-keyring \

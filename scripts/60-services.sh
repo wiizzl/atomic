@@ -14,7 +14,14 @@ systemctl enable \
 systemctl disable systemd-networkd.service systemd-networkd-wait-online.service
 systemctl mask systemd-networkd-wait-online.service
 
-# The package ships this unit outside the systemd directories.
+ufw default deny incoming
+ufw default allow outgoing
+if dpkg-query -W -f='${Status}' openssh-server 2>/dev/null | grep -q 'install ok installed'; then
+  ufw allow OpenSSH
+fi
+systemctl enable ufw.service
+ufw --force enable
+
 systemctl --global link /usr/share/noctalia/assets/noctalia.service
 systemctl --global add-wants umbriel-session.target noctalia.service
 
