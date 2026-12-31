@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# Removing these packages removes the ubuntu-* metapackages that depend on
-# them: keep what those metapackages brought in from being autoremoved.
 mapfile -t metas < <(
   dpkg-query -W -f='${Package} ${Status}\n' ubuntu-minimal ubuntu-standard ubuntu-server ubuntu-server-minimal 2>/dev/null |
     awk '/install ok installed/ { print $1 }'
@@ -14,7 +12,7 @@ if ((${#metas[@]})); then
   ((${#keep[@]})) && apt-mark manual "${keep[@]}"
 fi
 
-for pkg in cloud-init snapd multipath-tools htop nvtop tmux vim vim-tiny; do
+for pkg in cloud-init snapd multipath-tools kdump-tools htop nvtop tmux vim vim-tiny; do
   if dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed'; then
     apt-get purge -y "$pkg"
   fi
@@ -28,3 +26,4 @@ PIN
 
 rm -rf /etc/cloud /var/lib/cloud /snap /var/snap /var/lib/snapd
 apt-get autoremove --purge -y
+update-grub
