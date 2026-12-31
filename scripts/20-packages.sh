@@ -13,6 +13,7 @@ apt-get install -y \
   noctalia \
   xdg-user-dirs \
   xdg-utils \
+  libnotify-bin \
   libglib2.0-bin \
   gawk \
   \
@@ -48,6 +49,7 @@ apt-get install -y \
   btop \
   iputils-ping \
   unzip \
+  wget \
   mise \
   \
   build-essential \
