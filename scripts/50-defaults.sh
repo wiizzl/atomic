@@ -17,7 +17,7 @@ network:
 NETPLAN
 fi
 
-usermod -aG docker,libvirt,kvm "$ATOMIC_USER"
+usermod -aG docker "$ATOMIC_USER"
 
 glib-compile-schemas /usr/share/glib-2.0/schemas
 

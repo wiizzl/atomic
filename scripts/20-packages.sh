@@ -56,10 +56,6 @@ apt-get install -y \
   containerd.io \
   docker-buildx-plugin \
   docker-compose-plugin \
-  qemu-system-x86 \
-  libvirt-daemon-system \
-  virtinst \
-  virt-manager \
   \
   cups \
   system-config-printer \
