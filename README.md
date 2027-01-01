@@ -1,36 +1,20 @@
 # atomic
 
-My Fedora Atomic setup: custom [bootc](https://bootc-dev.github.io/bootc) images for my machines. My user settings live in [dotfiles](https://github.com/wiizzl/dotfiles).
+My [bootc](https://bootc-dev.github.io/bootc) images, rebuilt weekly and paired with my [dotfiles](https://github.com/wiizzl/dotfiles).
 
-The images are rebuilt weekly and published to `ghcr.io/wiizzl/atomic`.
+| Image                    | For                         | Base                                                     | Download                                                                                                                                                                                                      |
+| ------------------------ | --------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`pier`](image/pier)     | My workstation              | [Universal Blue](https://universal-blue.org) `base-main` | [ISO](https://atomic.houlliere.com/atomic-pier.iso)                                                                                                                                                           |
+| [`family`](image/family) | A KDE desktop for my family | [Aurora](https://getaurora.dev)                          | [ISO](https://atomic.houlliere.com/atomic-family.iso)                                                                                                                                                         |
+| [`dev`](image/dev)       | A headless dev machine      | [uCore](https://projectucore.org) `ucore-minimal`        | [Proxmox](https://atomic.houlliere.com/atomic-dev-proxmoxve.qcow2), [QEMU](https://atomic.houlliere.com/atomic-dev-qemu.qcow2), [OpenStack](https://atomic.houlliere.com/atomic-dev-openstack.qcow2)          |
+| [`server`](image/server) | My servers                  | [uCore](https://projectucore.org) `ucore-minimal`        | [Proxmox](https://atomic.houlliere.com/atomic-server-proxmoxve.qcow2), [QEMU](https://atomic.houlliere.com/atomic-server-qemu.qcow2), [OpenStack](https://atomic.houlliere.com/atomic-server-openstack.qcow2) |
 
-## Images
+Add `.sha256` to a link for its checksum. The ISOs need an internet connection to install; the disk images need an [Ignition config](image/server/README.md#installation).
 
-| Tag                      | Base                                                     | For                                                          |
-| ------------------------ | -------------------------------------------------------- | ------------------------------------------------------------ |
-| [`pier`](image/pier)     | [Universal Blue](https://universal-blue.org) `base-main` | My workstation, paired with the [dotfiles](https://github.com/wiizzl/dotfiles)         |
-| [`family`](image/family) | [Aurora](https://getaurora.dev)                          | A ready-to-use KDE desktop for my family                     |
-| [`dev`](image/dev)       | [uCore](https://projectucore.org) `ucore-minimal`        | A headless dev machine, paired with the [dotfiles](https://github.com/wiizzl/dotfiles) |
-| [`server`](image/server) | [uCore](https://projectucore.org) `ucore-minimal`        | My servers                                                   |
-
-## Installation
-
-Download the ISO of the image, write it to a USB drive and boot from it while connected to the internet: the installer pulls the image from the registry. The installer asks for the language, keyboard, disk and user.
-
-- [`atomic-pier.iso`](https://atomic.houlliere.com/atomic-pier.iso) ([sha256](https://atomic.houlliere.com/atomic-pier.iso.sha256))
-- [`atomic-family.iso`](https://atomic.houlliere.com/atomic-family.iso) ([sha256](https://atomic.houlliere.com/atomic-family.iso.sha256))
-
-Already on Fedora Atomic? Switch instead and reboot:
+Already on Fedora Atomic? Switch, reboot, then switch again to require signed images:
 
 ```sh
-sudo bootc switch ghcr.io/wiizzl/atomic:<tag>
+sudo bootc switch ghcr.io/wiizzl/atomic:<image>
 systemctl reboot
+sudo bootc switch --enforce-container-sigpolicy ghcr.io/wiizzl/atomic:<image>
 ```
-
-After the reboot, require signed images:
-
-```sh
-sudo bootc switch --enforce-container-sigpolicy ghcr.io/wiizzl/atomic:<tag>
-```
-
-Some images need a few extra steps after installation, described in their directory.

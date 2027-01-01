@@ -1,3 +1,3 @@
-A ready-to-use KDE desktop for family members, built on [Aurora](https://getaurora.dev).
+# family
 
-See the [main README](../../README.md#installation) to install it.
+Ready to use once [installed](../../README.md).
