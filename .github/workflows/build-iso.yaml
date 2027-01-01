@@ -49,16 +49,11 @@ jobs:
             "registry.fedoraproject.org/fedora:$fedora" \
             sh -c "dnf install -y lorax && mkksiso --ks install.ks '$netinst' 'atomic-${{ matrix.tag }}.iso'"
           sudo chown "$(id -u):$(id -g)" "atomic-${{ matrix.tag }}.iso"
-          sha256sum "atomic-${{ matrix.tag }}.iso" >"atomic-${{ matrix.tag }}.iso.sha256"
 
-      - name: Upload to R2
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
-          ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
-        run: |
-          for file in "atomic-${{ matrix.tag }}.iso" "atomic-${{ matrix.tag }}.iso.sha256"; do
-            aws s3 cp --endpoint-url "$ENDPOINT" "$file" "s3://${{ secrets.R2_BUCKET }}/$file"
-          done
+      - uses: ./.github/actions/upload-r2
+        with:
+          file: atomic-${{ matrix.tag }}.iso
+          bucket: ${{ secrets.R2_BUCKET }}
+          account-id: ${{ secrets.R2_ACCOUNT_ID }}
+          access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.R2_SECRET_ACCESS_KEY }}

@@ -1,0 +1,36 @@
+name: Upload to R2
+description: Upload a file and its SHA256 checksum to R2
+
+inputs:
+  file:
+    description: File to upload, in the working directory
+    required: true
+  bucket:
+    required: true
+    description: R2 bucket
+  account-id:
+    required: true
+    description: Cloudflare account ID
+  access-key-id:
+    required: true
+    description: R2 access key ID
+  secret-access-key:
+    required: true
+    description: R2 secret access key
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        AWS_ACCESS_KEY_ID: ${{ inputs.access-key-id }}
+        AWS_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
+        AWS_DEFAULT_REGION: auto
+        AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+        AWS_ENDPOINT_URL: https://${{ inputs.account-id }}.r2.cloudflarestorage.com
+        BUCKET: ${{ inputs.bucket }}
+        FILE: ${{ inputs.file }}
+      run: |
+        sha256sum "$FILE" >"$FILE.sha256"
+        aws s3 cp "$FILE" "s3://$BUCKET/$FILE"
+        aws s3 cp "$FILE.sha256" "s3://$BUCKET/$FILE.sha256"
