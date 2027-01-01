@@ -1,0 +1,68 @@
+name: Build disk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/build-disk.yaml
+      - .github/workflows/variants.yaml
+  schedule:
+    - cron: "0 8 1 * *"
+  workflow_dispatch:
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/atomic
+  # coreos/custom-coreos-disk-images
+  TOOL_COMMIT: 12f696dfec3b4f7fe3c8748433aa2627c0f97367
+
+jobs:
+  variants:
+    uses: ./.github/workflows/variants.yaml
+
+  build:
+    name: ${{ matrix.tag }} (${{ matrix.platform }})
+    needs: variants
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ${{ fromJson(needs.variants.outputs.disks) }}
+        # https://coreos.github.io/ignition/supported-platforms/
+        platform: [proxmoxve, qemu, openstack]
+    env:
+      TAG: ${{ matrix.tag }}
+      PLATFORM: ${{ matrix.platform }}
+      DISK: atomic-${{ matrix.tag }}-${{ matrix.platform }}.qcow2
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build disk
+        run: |
+          git clone -q https://github.com/coreos/custom-coreos-disk-images tool
+          git -C tool checkout -q "$TOOL_COMMIT"
+
+          sed -i "s/platform: openstack$/platform: $PLATFORM/" tool/cosa-imports/platform.openstack.ipp.yaml
+          grep -q "platform: $PLATFORM$" tool/cosa-imports/platform.openstack.ipp.yaml
+
+          skopeo copy "docker://$IMAGE:$TAG" oci-archive:atomic.ociarchive
+
+          sudo apparmor_parser -R /etc/apparmor.d/bwrap-userns-restrict
+          sudo podman run --rm --privileged -v /dev:/dev -v .:/work -w /work \
+            registry.fedoraproject.org/fedora:latest \
+            bash -euxc "
+              dnf install -y osbuild osbuild-tools osbuild-ostree jq xfsprogs e2fsprogs dosfstools qemu-img
+              tool/custom-coreos-disk-images.sh --ociarchive atomic.ociarchive --platforms openstack \
+                --osname fedora-coreos --imgref 'ostree-image-signed:docker://$IMAGE:$TAG'
+              qemu-img convert -c -O qcow2 -o compression_type=zstd atomic-openstack.x86_64.qcow2 '$DISK'
+            "
+          sudo chown "$(id -u):$(id -g)" "$DISK"
+
+      - uses: ./.github/actions/upload-r2
+        with:
+          file: ${{ env.DISK }}
+          bucket: ${{ secrets.R2_BUCKET }}
+          account-id: ${{ secrets.R2_ACCOUNT_ID }}
+          access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.R2_SECRET_ACCESS_KEY }}

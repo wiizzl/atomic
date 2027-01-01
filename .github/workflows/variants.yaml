@@ -14,6 +14,9 @@ on:
       isos:
         description: Tags that get an installer ISO, one per image except those installed with Ignition
         value: ${{ jobs.list.outputs.isos }}
+      disks:
+        description: Tags that get disk images, one per image installed with Ignition
+        value: ${{ jobs.list.outputs.disks }}
 
 jobs:
   list:
@@ -23,6 +26,7 @@ jobs:
     outputs:
       images: ${{ steps.list.outputs.images }}
       isos: ${{ steps.list.outputs.isos }}
+      disks: ${{ steps.list.outputs.disks }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -41,6 +45,7 @@ jobs:
               | {variant, tag: (.variant + .flavor), base: $base}]')
           ignition=$(find image -mindepth 2 -maxdepth 2 -name '*.bu' | cut -d/ -f2 | sort -u | jq -Rnc '[inputs]')
           echo "isos=$(jq -c --argjson ignition "$ignition" '[.[] | select(.variant | IN($ignition[]) | not) | .tag]' <<<"$images")" >> "$GITHUB_OUTPUT"
+          echo "disks=$(jq -c --argjson ignition "$ignition" '[.[] | select(.variant | IN($ignition[])) | .tag]' <<<"$images")" >> "$GITHUB_OUTPUT"
 
           shared='^(Containerfile|\.containerignore|image/build\.sh|image/shared/|\.github/workflows/(build-image|variants)\.yaml)'
 
